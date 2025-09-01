@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="gallery.css">
+  <title>Expense Tracker</title>
+</head>
+<body>
+
+  <div class="container">
+  <h1>Expense Tracker</h1>
+  <p class="total">Total: <span class="num">$0.00</span></p>
+  <input placeholder="Expense name" class="expense">
+  <input placeholder="Amount" class="amount" type="number">
+  <button class="add">Add</button>
+  <div class="list"></div>
+</div>
+
+<script>
+const num=document.querySelector('.num');
+const expense=document.querySelector('.expense');
+const amount=document.querySelector('.amount');
+const add=document.querySelector('.add');
+const list=document.querySelector('.list');
+const expenses=[];
+  let total=0;
+
+add.addEventListener('click',()=>{
+  const amoun = parseFloat(amount.value);
+  const name=expense.value.trim();
+if(!name && !amoun){alert('please fill the inputs!');return;}
+expenses.push({name,amoun});
+  total+=amoun;
+  num.textContent = "$" + total.toFixed(2);
+
+  
+
+  display();
+  expense.value='';
+  amount.value='';
+
+
+  
+    
+})
+
+function display(){
+  list.innerHTML='';
+
+  expenses.forEach((exp,index)=>
+  {
+   list.innerHTML += `
+      <div style="display:flex;
+      justify-content:space-between;
+      align-item:center;
+      background-color:rgba(0,0,255,0.5);
+      padding:10px;
+      border-radius:20px;
+      margin-bottom:15px;">
+        <p>${exp.name} - $${exp.amoun}</p>
+        <button class="del" onclick="del(${index})" style="background-color:transparent;
+        border:none;
+        cursor:pointer;">❌</button>
+      </div>`;
+
+  });
+
+}
+
+function del(index)
+{
+   total -= expenses[index].amoun;
+  expenses.splice(index,1);
+  num.textContent = "$" + total.toFixed(2);
+  display();
+
+  
+}
+</script>
+</body>
+</html>
